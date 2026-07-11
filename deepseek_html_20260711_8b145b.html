@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>💖 For Shivani</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose: #e81a4b;
+            --rose-dark: #b0103a;
+            --rose-light: #f5a0b5;
+            --gold: #f7c948;
+            --gold-glow: #f7c94855;
+            --night-dark: #0a0a1a;
+            --night-mid: #141430;
+            --night-light: #1e1e4a;
+            --text-light: #f0eef6;
+            --text-muted: #b8b0d0;
+            --shadow-glow: 0 0 60px rgba(232, 26, 75, 0.25);
+            --radius: 20px;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--night-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ---------- SCROLLBAR ---------- */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--night-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--rose);
+            border-radius: 10px;
+        }
+
+        /* ---------- UTILITY ---------- */
+        .hidden {
+            display: none !important;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ---------- NIGHT SKY BACKGROUND ---------- */
+        #sky-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            background: linear-gradient(180deg, #05050f 0%, #0e0e2a 30%, #1a0a2a 60%, #0d0d2b 100%);
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% {
+                opacity: 0.15;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Shooting stars */
+        .shooting-star {
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 4px;
+            animation: shoot 6s linear infinite;
+            opacity: 0;
+        }
+        .shooting-star:nth-child(1) {
+            top: 15%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        .shooting-star:nth-child(2) {
+            top: 35%;
+            left: -10%;
+            animation-delay: 3s;
+        }
+        .shooting-star:nth-child(3) {
+            top: 55%;
+            left: -10%;
+            animation-delay: 6s;
+        }
+        @keyframes shoot {
+            0% {
+                transform: translateX(0) translateY(0) rotate(-35deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            20% {
+                transform: translateX(120vw) translateY(40vh) rotate(-35deg);
+                opacity: 0;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* ---------- ROSE PETALS (floating) ---------- */
+        .petal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .petal {
+            position: absolute;
+            top: -40px;
+            width: 22px;
+            height: 28px;
+            background: radial-gradient(ellipse at 30% 30%, #f55a7a, #c91a4a);
+            border-radius: 60% 0 60% 0;
+            opacity: 0.75;
+            animation: floatPetals linear infinite;
+            transform-origin: center;
+            box-shadow: 0 0 12px rgba(232, 26, 75, 0.3);
+        }
+        .petal::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 6px;
+            width: 10px;
+            height: 14px;
+            background: radial-gradient(ellipse at 40% 30%, #ff8aa8, transparent);
+            border-radius: 60% 0 60% 0;
+            opacity: 0.4;
+        }
+        .petal:nth-child(odd) {
+            border-radius: 0 60% 0 60%;
+        }
+        .petal:nth-child(odd)::after {
+            border-radius: 0 60% 0 60%;
+        }
+
+        @keyframes floatPetals {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0.7;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ---------- LOCK SCREEN ---------- */
+        #lockScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1000;
+            background: linear-gradient(145deg, #0a0a1a 0%, #1a0a20 40%, #0d0d2b 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        #lockScreen.unlocked {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+
+        .lock-rose {
+            font-size: 4.8rem;
+            margin-bottom: 16px;
+            animation: pulseRose 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(232, 26, 75, 0.4));
+        }
+        @keyframes pulseRose {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .lock-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--rose-light);
+            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(232, 26, 75, 0.3);
+        }
+        .lock-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+        .lock-sub i {
+            color: var(--rose);
+            margin: 0 4px;
+        }
+
+        .lock-btn {
+            padding: 16px 48px;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(232, 26, 75, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .lock-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 44px rgba(232, 26, 75, 0.55);
+        }
+        .lock-btn:active {
+            transform: scale(0.96);
+        }
+        .lock-btn i {
+            font-size: 1.2rem;
+        }
+
+        .lock-footer {
+            position: absolute;
+            bottom: 40px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+        }
+
+        /* ---------- MAIN APP ---------- */
+        #mainApp {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 20px 16px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+        #mainApp.visible {
+            opacity: 1;
+        }
+
+        /* ---------- COUNTDOWN ---------- */
+        #countdownOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 500;
+            background: rgba(5, 5, 15, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        #countdownOverlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #countdownOverlay .count-num {
+            font-size: 12rem;
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--rose-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: countPulse 0.8s ease;
+            text-shadow: 0 0 80px rgba(232, 26, 75, 0.3);
+        }
+        @keyframes countPulse {
+            0% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .count-label {
+            position: absolute;
+            bottom: 30%;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            letter-spacing: 6px;
+            font-weight: 300;
+        }
+
+        /* ---------- LOVE LETTER ---------- */
+        .letter-section {
+            width: 100%;
+            max-width: 560px;
+            margin: 20px auto 40px;
+            perspective: 1200px;
+        }
+        .letter-card {
+            background: linear-gradient(145deg, #1a1428, #0f0a1e);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            border: 1px solid rgba(232, 26, 75, 0.15);
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease, box-shadow 0.6s ease;
+        }
+        .letter-card:hover {
+            transform: rotateY(2deg) rotateX(1deg);
+            box-shadow: 0 0 80px rgba(232, 26, 75, 0.15);
+        }
+        .letter-card .glow-orb {
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 26, 75, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+        .letter-card .glow-orb2 {
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(247, 201, 72, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        .letter-icon {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+            display: block;
+            animation: floatLetter 3s ease-in-out infinite;
+        }
+        @keyframes floatLetter {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .letter-card h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--rose-light);
+            margin-bottom: 16px;
+            text-shadow: 0 0 20px rgba(232, 26, 75, 0.2);
+        }
+        .letter-card p {
+            color: var(--text-muted);
+            line-height: 1.9;
+            font-size: 1.05rem;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+        .letter-card p i {
+            color: var(--rose);
+        }
+        .letter-sign {
+            margin-top: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.6rem;
+            color: var(--gold);
+            opacity: 0.8;
+        }
+
+        /* ---------- PROPOSAL SECTION ---------- */
+        #proposalSection {
+            width: 100%;
+            max-width: 600px;
+            margin: 10px auto 30px;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .proposal-ring {
+            font-size: 4.2rem;
+            display: block;
+            margin-bottom: 8px;
+            animation: ringGlow 2.4s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(247, 201, 72, 0.3));
+        }
+        @keyframes ringGlow {
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0 0 30px rgba(247, 201, 72, 0.25));
+            }
+            50% {
+                transform: scale(1.06) rotate(4deg);
+                filter: drop-shadow(0 0 60px rgba(247, 201, 72, 0.5));
+            }
+        }
+
+        .proposal-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            background: linear-gradient(135deg, #f5a0b5, #f7c948, #f5a0b5);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmerGold 4s ease-in-out infinite;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            text-shadow: 0 0 60px rgba(247, 201, 72, 0.15);
+        }
+        @keyframes shimmerGold {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .proposal-sub {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        /* ---------- BUTTON GROUP (Yes + moving No) ---------- */
+        .btn-group-proposal {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .btn-yes {
+            padding: 18px 56px;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(135deg, var(--rose), #b0103a);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 40px rgba(232, 26, 75, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .btn-yes::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.1), transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: spinGlow 6s linear infinite;
+        }
+        @keyframes spinGlow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .btn-yes:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 56px rgba(232, 26, 75, 0.65);
+        }
+        .btn-yes:active {
+            transform: scale(0.96);
+        }
+        .btn-yes span,
+        .btn-yes i {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ---------- MOVING "NO" BUTTON ---------- */
+        .btn-no {
+            padding: 14px 40px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, transform 0.1s;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            flex-shrink: 0;
+            position: relative;
+            user-select: none;
+            touch-action: none;
+            min-width: 100px;
+            text-align: center;
+        }
+        .btn-no:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .btn-no:active {
+            transform: scale(0.94);
+        }
+        /* moving state – applied via JS */
+        .btn-no.moving {
+            transition: left 0.15s ease, top 0.15s ease, transform 0.15s ease;
+        }
+
+        /* ---------- CELEBRATION CANVAS ---------- */
+        #celebrationCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 999;
+            pointer-events: none;
+            display: none;
+        }
+        #celebrationCanvas.active {
+            display: block;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 640px) {
+            .lock-title {
+                font-size: 2rem;
+            }
+            .lock-rose {
+                font-size: 3.6rem;
+            }
+            .lock-btn {
+                padding: 14px 36px;
+                font-size: 1rem;
+            }
+
+            #countdownOverlay .count-num {
+                font-size: 7rem;
+            }
+            .count-label {
+                font-size: 0.9rem;
+                bottom: 28%;
+            }
+
+            .letter-card {
+                padding: 28px 20px;
+            }
+            .letter-card h2 {
+                font-size: 1.8rem;
+            }
+            .letter-card p {
+                font-size: 0.95rem;
+            }
+
+            .proposal-title {
+                font-size: 2.4rem;
+            }
+            .proposal-ring {
+                font-size: 3.2rem;
+            }
+            .btn-yes {
+                padding: 14px 36px;
+                font-size: 1rem;
+            }
+            .btn-no {
+                padding: 12px 28px;
+                font-size: 1rem;
+                min-width: 80px;
+            }
+            .btn-group-proposal {
+                gap: 14px;
+            }
+
+            .petal {
+                width: 16px;
+                height: 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .lock-title {
+                font-size: 1.6rem;
+            }
+            .proposal-title {
+                font-size: 1.8rem;
+            }
+            .letter-card h2 {
+                font-size: 1.4rem;
+            }
+            .btn-yes {
+                padding: 12px 28px;
+                font-size: 0.9rem;
+            }
+            .btn-no {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                min-width: 70px;
+            }
+        }
+
+        /* ---------- HEART RAIN (extra) ---------- */
+        .heart-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 998;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart-drop {
+            position: absolute;
+            font-size: 1.4rem;
+            animation: heartFall linear forwards;
+            opacity: 0;
+        }
+        @keyframes heartFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg) scale(0.6);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ---------- RESPONSE MESSAGE ---------- */
+        #responseMsg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1200;
+            background: rgba(5, 5, 15, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 32px;
+            animation: fadeIn 0.8s ease;
+        }
+        #responseMsg.show {
+            display: flex;
+        }
+        #responseMsg .big-icon {
+            font-size: 5rem;
+            margin-bottom: 16px;
+            animation: pulseRose 2s ease-in-out infinite;
+        }
+        #responseMsg h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            background: linear-gradient(135deg, var(--gold), var(--rose-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        #responseMsg p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 8px;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NIGHT SKY ===== -->
+    <div id="sky-bg"></div>
+
+    <!-- ===== ROSE PETALS ===== -->
+    <div class="petal-container" id="petalContainer"></div>
+
+    <!-- ===== LOCK SCREEN ===== -->
+    <div id="lockScreen">
+        <div class="lock-rose">🌹</div>
+        <div class="lock-title">For Shivani Only</div>
+        <div class="lock-sub">
+            <i class="fas fa-heart"></i> A beautiful surprise is waiting... <i class="fas fa-heart"></i>
+        </div>
+        <button class="lock-btn" id="unlockBtn">
+            <i class="fas fa-unlock-alt"></i> Unlock
+        </button>
+        <div class="lock-footer">— this is a private page —</div>
+    </div>
+
+    <!-- ===== COUNTDOWN OVERLAY ===== -->
+    <div id="countdownOverlay">
+        <div class="count-num" id="countNum">3</div>
+        <div class="count-label">get ready...</div>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div id="mainApp">
+
+        <!-- LOVE LETTER -->
+        <section class="letter-section">
+            <div class="letter-card">
+                <div class="glow-orb"></div>
+                <div class="glow-orb2"></div>
+                <span class="letter-icon">💌</span>
+                <h2>My Dearest Shivani,</h2>
+                <p>
+                    From the moment you entered my life, everything changed.
+                    Your smile lights up my darkest days, and your heart
+                    is the most beautiful thing I've ever known.
+                    <br><br>
+                    Every moment with you feels like a dream I never want to wake from.
+                    You are my <i class="fas fa-heart" style="color:#e81a4b;"></i> forever.
+                </p>
+                <div class="letter-sign">— forever yours</div>
+            </div>
+        </section>
+
+        <!-- PROPOSAL -->
+        <section id="proposalSection">
+            <span class="proposal-ring">💍</span>
+            <h1 class="proposal-title">Will You Marry Me, Shivani?</h1>
+            <p class="proposal-sub">
+                <i class="fas fa-heart" style="color:var(--rose);"></i>
+                say yes &amp; make me the happiest person alive
+                <i class="fas fa-heart" style="color:var(--rose);"></i>
+            </p>
+
+            <div class="btn-group-proposal">
+                <button class="btn-yes" id="proposalBtn">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Yes, I Will!</span>
+                </button>
+
+                <!-- MOVING "NO" BUTTON -->
+                <button class="btn-no" id="noBtn">No 😅</button>
+            </div>
+        </section>
+
+        <div style="margin-top:12px; font-size:0.8rem; color:rgba(255,255,255,0.15); letter-spacing:2px;">
+            made with infinite love 🌹
+        </div>
+    </div>
+
+    <!-- ===== CELEBRATION CANVAS (confetti + fireworks) ===== -->
+    <canvas id="celebrationCanvas"></canvas>
+
+    <!-- ===== HEART RAIN CONTAINER ===== -->
+    <div class="heart-rain" id="heartRain"></div>
+
+    <!-- ===== RESPONSE MESSAGE ===== -->
+    <div id="responseMsg">
+        <div class="big-icon">🥹💖</div>
+        <h2>I Can't Wait to Marry You!</h2>
+        <p>You've made me the happiest person in the universe. Forever starts now. 🌹</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- DOM refs ----------
+            const lockScreen = document.getElementById('lockScreen');
+            const unlockBtn = document.getElementById('unlockBtn');
+            const mainApp = document.getElementById('mainApp');
+            const countdownOverlay = document.getElementById('countdownOverlay');
+            const countNum = document.getElementById('countNum');
+            const proposalBtn = document.getElementById('proposalBtn');
+            const noBtn = document.getElementById('noBtn');
+            const canvas = document.getElementById('celebrationCanvas');
+            const ctx = canvas.getContext('2d');
+            const heartRain = document.getElementById('heartRain');
+            const responseMsg = document.getElementById('responseMsg');
+
+            let celebrationActive = false;
+            let animationFrame = null;
+            let particles = [];
+            let fireworks = [];
+            let hearts = [];
+
+            // ---------- RESIZE CANVAS ----------
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // ---------- STARS ----------
+            function createStars() {
+                const sky = document.getElementById('sky-bg');
+                for (let i = 0; i < 180; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    const size = 1.2 + Math.random() * 2.8;
+                    star.style.width = size + 'px';
+                    star.style.height = size + 'px';
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = Math.random() * 100 + '%';
+                    star.style.setProperty('--dur', (2 + Math.random() * 5) + 's');
+                    star.style.animationDelay = (Math.random() * 5) + 's';
+                    star.style.opacity = 0.2 + Math.random() * 0.6;
+                    sky.appendChild(star);
+                }
+                // shooting stars
+                for (let i = 0; i < 3; i++) {
+                    const ss = document.createElement('div');
+                    ss.className = 'shooting-star';
+                    sky.appendChild(ss);
+                }
+            }
+            createStars();
+
+            // ---------- ROSE PETALS ----------
+            function createPetals() {
+                const container = document.getElementById('petalContainer');
+                const count = window.innerWidth < 500 ? 18 : 30;
+                for (let i = 0; i < count; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    const size = 14 + Math.random() * 20;
+                    petal.style.width = size + 'px';
+                    petal.style.height = (size * 1.2) + 'px';
+                    petal.style.left = Math.random() * 100 + '%';
+                    petal.style.animationDuration = (10 + Math.random() * 20) + 's';
+                    petal.style.animationDelay = (Math.random() * 18) + 's';
+                    petal.style.opacity = 0.3 + Math.random() * 0.5;
+                    petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    // slight color variation
+                    const hue = 340 + Math.random() * 20;
+                    petal.style.background = `radial-gradient(ellipse at 30% 30%, hsl(${hue}, 80%, 70%), hsl(${hue}, 90%, 45%))`;
+                    container.appendChild(petal);
+                }
+            }
+            createPetals();
+
+            // ---------- UNLOCK ----------
+            unlockBtn.addEventListener('click', function() {
+                lockScreen.classList.add('unlocked');
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                    mainApp.classList.add('visible');
+                    // start countdown after a tiny delay
+                    setTimeout(startCountdown, 400);
+                }, 900);
+            });
+
+            // ---------- COUNTDOWN ----------
+            function startCountdown() {
+                countdownOverlay.classList.add('active');
+                let count = 3;
+                countNum.textContent = count;
+                countNum.style.animation = 'none';
+                void countNum.offsetWidth;
+                countNum.style.animation = 'countPulse 0.8s ease';
+
+                const interval = setInterval(() => {
+                    count--;
+                    if (count > 0) {
+                        countNum.textContent = count;
+                        countNum.style.animation = 'none';
+                        void countNum.offsetWidth;
+                        countNum.style.animation = 'countPulse 0.8s ease';
+                    } else {
+                        clearInterval(interval);
+                        countNum.textContent = '✨';
+                        countNum.style.animation = 'none';
+                        void countNum.offsetWidth;
+                        countNum.style.animation = 'countPulse 0.8s ease';
+                        setTimeout(() => {
+                            countdownOverlay.classList.remove('active');
+                            // trigger initial heart rain
+                            startHeartRain(40);
+                        }, 600);
+                    }
+                }, 900);
+            }
+
+            // ---------- HEART RAIN ----------
+            function startHeartRain(count = 30) {
+                const container = heartRain;
+                const emojis = ['❤️', '💖', '💗', '💕', '♥️', '🌹'];
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'heart-drop';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = Math.random() * 100 + '%';
+                    el.style.fontSize = (0.8 + Math.random() * 1.6) + 'rem';
+                    el.style.animationDuration = (4 + Math.random() * 6) + 's';
+                    el.style.animationDelay = (Math.random() * 4) + 's';
+                    container.appendChild(el);
+                    // auto remove after animation
+                    setTimeout(() => {
+                        if (el.parentNode) el.remove();
+                    }, 12000);
+                }
+            }
+
+            // ---------- CELEBRATION (Confetti + Fireworks + Hearts) ----------
+            function startCelebration() {
+                if (celebrationActive) return;
+                celebrationActive = true;
+                canvas.classList.add('active');
+
+                // burst of confetti
+                for (let i = 0; i < 150; i++) {
+                    createParticle();
+                }
+                // fireworks
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => createFirework(), i * 400 + 200);
+                }
+                // heart rain burst
+                startHeartRain(60);
+
+                // continuous fireworks
+                let fwInterval = setInterval(() => {
+                    if (!celebrationActive) {
+                        clearInterval(fwInterval);
+                        return;
+                    }
+                    createFirework();
+                    if (Math.random() > 0.4) {
+                        setTimeout(() => createFirework(), 300);
+                    }
+                }, 1200);
+
+                // continuous confetti
+                let confInterval = setInterval(() => {
+                    if (!celebrationActive) {
+                        clearInterval(confInterval);
+                        return;
+                    }
+                    for (let i = 0; i < 12; i++) createParticle();
+                }, 300);
+
+                // animate
+                if (animationFrame) cancelAnimationFrame(animationFrame);
+                animateCelebration();
+
+                // store intervals to clear later
+                window._celebrationIntervals = [fwInterval, confInterval];
+            }
+
+            function stopCelebration() {
+                celebrationActive = false;
+                if (animationFrame) {
+                    cancelAnimationFrame(animationFrame);
+                    animationFrame = null;
+                }
+                if (window._celebrationIntervals) {
+                    window._celebrationIntervals.forEach(i => clearInterval(i));
+                    window._celebrationIntervals = [];
+                }
+                canvas.classList.remove('active');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles = [];
+                fireworks = [];
+                hearts = [];
+            }
+
+            // ---------- PARTICLE (confetti) ----------
+            function createParticle() {
+                const colors = ['#e81a4b', '#f7c948', '#f5a0b5', '#ff6b8a', '#ffd93d', '#a194f5', '#ff8a5c', '#6bcbff'];
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: canvas.height / 2 + (Math.random() - 0.5) * 100,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: (Math.random() - 0.5) * 18 - 6,
+                    size: 6 + Math.random() * 10,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1,
+                    decay: 0.006 + Math.random() * 0.008,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    shape: Math.random() > 0.5 ? 'rect' : 'circle'
+                });
+            }
+
+            // ---------- FIREWORK ----------
+            function createFirework() {
+                const x = Math.random() * canvas.width * 0.6 + canvas.width * 0.2;
+                const y = Math.random() * canvas.height * 0.5 + canvas.height * 0.1;
+                const colors = ['#e81a4b', '#f7c948', '#ff6b8a', '#ffd93d', '#a194f5', '#ff8a5c', '#6bcbff', '#ffffff'];
+                const count = 40 + Math.floor(Math.random() * 50);
+                const color1 = colors[Math.floor(Math.random() * colors.length)];
+                const color2 = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 2 + Math.random() * 6;
+                    const c = Math.random() > 0.5 ? color1 : color2;
+                    fireworks.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 1,
+                        size: 3 + Math.random() * 5,
+                        color: c,
+                        life: 1,
+                        decay: 0.012 + Math.random() * 0.015,
+                        gravity: 0.06 + Math.random() * 0.04,
+                        trail: []
+                    });
+                }
+            }
+
+            // ---------- ANIMATION LOOP ----------
+            function animateCelebration() {
+                if (!celebrationActive) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // update particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.12;
+                    p.life -= p.decay;
+                    p.rotation += p.rotSpeed;
+                    if (p.life <= 0 || p.y > canvas.height + 20) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.globalAlpha = p.life;
+                    ctx.fillStyle = p.color;
+                    if (p.shape === 'rect') {
+                        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                // update fireworks
+                for (let i = fireworks.length - 1; i >= 0; i--) {
+                    const f = fireworks[i];
+                    f.x += f.vx;
+                    f.y += f.vy;
+                    f.vy += f.gravity;
+                    f.life -= f.decay;
+                    if (f.life <= 0) {
+                        fireworks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = f.life * 0.9;
+                    ctx.shadowBlur = 16;
+                    ctx.shadowColor = f.color;
+                    ctx.fillStyle = f.color;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.size * f.life, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // glow trail
+                    ctx.save();
+                    ctx.globalAlpha = f.life * 0.2;
+                    ctx.shadowBlur = 40;
+                    ctx.shadowColor = f.color;
+                    ctx.fillStyle = f.color;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.size * f.life * 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // keep particle count alive
+                if (particles.length < 80 && Math.random() > 0.7) {
+                    createParticle();
+                }
+
+                animationFrame = requestAnimationFrame(animateCelebration);
+            }
+
+            // ---------- MOVING "NO" BUTTON LOGIC ----------
+            function moveNoButton(e) {
+                // only move if button is not disabled (still clickable)
+                if (noBtn.disabled) return;
+
+                const btnRect = noBtn.getBoundingClientRect();
+                const containerRect = noBtn.parentElement.getBoundingClientRect();
+
+                // calculate safe boundaries (relative to parent container)
+                const btnWidth = btnRect.width;
+                const btnHeight = btnRect.height;
+                const containerWidth = containerRect.width;
+                const containerHeight = containerRect.height;
+
+                // current position (relative to container)
+                let left = btnRect.left - containerRect.left;
+                let top = btnRect.top - containerRect.top;
+
+                // get mouse/touch position relative to container
+                let clientX, clientY;
+                if (e.touches) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+
+                const mouseX = clientX - containerRect.left;
+                const mouseY = clientY - containerRect.top;
+
+                // direction away from mouse
+                let dx = left + btnWidth / 2 - mouseX;
+                let dy = top + btnHeight / 2 - mouseY;
+                const dist = Math.hypot(dx, dy);
+
+                // if mouse is not over button, do nothing (only move when hover/click)
+                // we detect if mouse is over button using bounding rect
+                const isOver = (clientX >= btnRect.left && clientX <= btnRect.right &&
+                    clientY >= btnRect.top && clientY <= btnRect.bottom);
+
+                // also move if the user clicks (mousedown) on it
+                if (!isOver && e.type !== 'mousedown' && e.type !== 'touchstart') return;
+
+                // if distance is zero, pick random direction
+                if (dist < 1) {
+                    dx = (Math.random() - 0.5) * 200;
+                    dy = (Math.random() - 0.5) * 200;
+                }
+
+                // normalize and scale jump distance
+                const angle = Math.atan2(dy, dx);
+                const jumpDistance = Math.min(
+                    Math.max(80, containerWidth * 0.3),
+                    Math.min(containerWidth * 0.5, containerHeight * 0.4)
+                );
+                // add randomness
+                const randomOffset = 30 + Math.random() * 60;
+                const finalDist = jumpDistance + randomOffset;
+
+                let newLeft = left + Math.cos(angle) * finalDist;
+                let newTop = top + Math.sin(angle) * finalDist;
+
+                // clamp within container (with padding)
+                const padding = 10;
+                newLeft = Math.max(padding, Math.min(containerWidth - btnWidth - padding, newLeft));
+                newTop = Math.max(padding, Math.min(containerHeight - btnHeight - padding, newTop));
+
+                // apply new position
+                noBtn.style.position = 'relative';
+                noBtn.style.left = (newLeft - left) + 'px';
+                noBtn.style.top = (newTop - top) + 'px';
+                noBtn.classList.add('moving');
+
+                // remove moving class after transition ends
+                clearTimeout(noBtn._moveTimeout);
+                noBtn._moveTimeout = setTimeout(() => {
+                    noBtn.classList.remove('moving');
+                }, 200);
+
+                // also change text a bit playfully
+                const msgs = ['No 😜', 'Try again 😄', 'Not today!', 'Nope!', 'Never!', '💖 no', '😘 no'];
+                noBtn.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+                // reset after a moment
+                clearTimeout(noBtn._textTimeout);
+                noBtn._textTimeout = setTimeout(() => {
+                    noBtn.textContent = 'No 😅';
+                }, 800);
+            }
+
+            // attach events to no button
+            noBtn.addEventListener('mouseenter', moveNoButton);
+            noBtn.addEventListener('mousemove', moveNoButton);
+            noBtn.addEventListener('click', moveNoButton);
+            noBtn.addEventListener('touchstart', moveNoButton);
+            noBtn.addEventListener('touchmove', moveNoButton);
+
+            // also move on hover over parent area (optional, but fun)
+            document.getElementById('proposalSection').addEventListener('mousemove', function(e) {
+                // only if not disabled and not over the no button itself (to avoid double)
+                if (noBtn.disabled) return;
+                const rect = noBtn.getBoundingClientRect();
+                const isOver = (e.clientX >= rect.left && e.clientX <= rect.right &&
+                    e.clientY >= rect.top && e.clientY <= rect.bottom);
+                if (!isOver) {
+                    // small chance to move if mouse moves nearby
+                    if (Math.random() > 0.92) {
+                        moveNoButton(e);
+                    }
+                }
+            });
+
+            // ---------- PROPOSAL BUTTON ----------
+            proposalBtn.addEventListener('click', function() {
+                // disable no button permanently
+                noBtn.disabled = true;
+                noBtn.style.opacity = '0.3';
+                noBtn.style.cursor = 'default';
+                noBtn.textContent = '💖 Yes only!';
+
+                // show response
+                responseMsg.classList.add('show');
+
+                // start celebration
+                startCelebration();
+
+                // more heart rain
+                setTimeout(() => startHeartRain(50), 500);
+                setTimeout(() => startHeartRain(40), 1500);
+                setTimeout(() => startHeartRain(30), 3000);
+
+                // auto-scroll to proposal
+                document.getElementById('proposalSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // confetti burst every few seconds
+                let burstInterval = setInterval(() => {
+                    if (!celebrationActive) {
+                        clearInterval(burstInterval);
+                        return;
+                    }
+                    for (let i = 0; i < 30; i++) createParticle();
+                    if (Math.random() > 0.5) createFirework();
+                }, 800);
+
+                window._celebrationIntervals.push(burstInterval);
+
+                // fireworks after a moment
+                setTimeout(() => {
+                    for (let i = 0; i < 8; i++) {
+                        setTimeout(() => createFirework(), i * 300);
+                    }
+                }, 400);
+
+                // keep hearts raining
+                let heartInterval = setInterval(() => {
+                    if (!celebrationActive) {
+                        clearInterval(heartInterval);
+                        return;
+                    }
+                    startHeartRain(10);
+                }, 2000);
+                window._celebrationIntervals.push(heartInterval);
+
+                // disable proposal button
+                proposalBtn.disabled = true;
+                proposalBtn.style.opacity = '0.8';
+                proposalBtn.innerHTML = '<i class="fas fa-check"></i> Forever Yes! ❤️';
+            });
+
+            // ---------- HEART RAIN ON SCROLL (subtle) ----------
+            let lastScroll = 0;
+            window.addEventListener('scroll', function() {
+                const now = Date.now();
+                if (now - lastScroll > 800 && mainApp.classList.contains('visible')) {
+                    lastScroll = now;
+                    if (Math.random() > 0.5) {
+                        startHeartRain(3);
+                    }
+                }
+            });
+
+            // ---------- INITIAL HEART RAIN after countdown ----------
+            // (already triggered from countdown)
+
+            // ---------- CLEANUP ----------
+            window.addEventListener('beforeunload', function() {
+                if (window._celebrationIntervals) {
+                    window._celebrationIntervals.forEach(i => clearInterval(i));
+                }
+                if (animationFrame) cancelAnimationFrame(animationFrame);
+            });
+
+            // ---------- PREVENT ZOOM ON DOUBLE TAP (mobile) ----------
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+
+            console.log('🌹 For Shivani — with all my love ❤️');
+
+        })();
+    </script>
+
+</body>
+</html>
